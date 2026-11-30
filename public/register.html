@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Регистрация — VidTube</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="auth-body"><a class="brand auth-brand" href="/"><span class="brand-mark">▶</span> VidTube</a>
+    <main class="auth-shell">
+        <div class="auth-art">
+            <div class="big-play">▶</div><span class="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</span>
+            <h1>Присоединяйся к VidTube!</h1>
+            <p>Создай аккаунт и делись своими видео с миром.</p>
+        </div>
+        <form class="auth-card" id="registerForm"><span class="eyebrow">СОЗДАЙ АККАУНТ</span>
+            <h2>Регистрация</h2><label>Имя пользователя<input name="username" minlength="3" maxlength="50" required
+                    placeholder="Как тебя называть?"></label><label>Email<input type="email" name="email"
+                    maxlength="255" required placeholder="you@example.com"></label><label>Пароль<input type="password"
+                    name="password" minlength="8" maxlength="72" required
+                    placeholder="Минимум 8 символов"></label><button class="button full"
+                type="submit">Зарегистрироваться</button><a class="google-button" href="/auth/google"><span>G</span>
+                Продолжить через Google</a>
+            <p class="form-message" id="formMessage"></p>
+            <p class="auth-switch">Уже есть аккаунт? <a href="/login.html">Войти</a></p>
+        </form>
+    </main>
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+
+</html>

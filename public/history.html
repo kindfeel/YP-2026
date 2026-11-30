@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <title>История просмотра — VidTube</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">▶</span> VidTube</a>
+    <form class="search" action="/" method="get">
+      <input name="q" placeholder="Поиск видео..." maxlength="100">
+      <button aria-label="Найти">⌕</button>
+    </form>
+    <div class="top-actions">
+      <a href="/profile.html" class="avatar-link" id="headerUser" hidden>◉</a>
+      <a class="profile-button login-button" id="authLink" href="/login.html">
+        <span class="profile-button-text">Войти</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav>
+        <a href="/index.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" /></svg>
+          <span>Главная</span>
+        </a>
+        <a href="/index.html#categories" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+          <span>Категории</span>
+        </a>
+        <a href="/profile.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3z" /></svg>
+          <span>Ваши видео</span>
+        </a>
+        <a href="/profile.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+          <span>Профиль</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <a href="/history.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+          <span>История</span>
+        </a>
+        <a href="/liked.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 20.3l8.9-7.9a5.5 5.5 0 0 0-.1-7.8Z" /></svg>
+          <span>Понравившиеся</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ВАША БИБЛИОТЕКА</span>
+            <h1>История просмотра</h1>
+          </div>
+        </div>
+        <p class="library-subtitle">Продолжайте смотреть с того места, где остановились.</p>
+        <div class="video-grid" id="historyGrid">
+          <div class="empty-state">Загружаем историю...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">© 2026 VidTube <span>Создавай. Смотри. Вдохновляйся.</span></footer>
+  <script src="/js/common.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+
+</html>

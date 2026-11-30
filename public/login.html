@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Вход — VidTube</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="auth-body"><a class="brand auth-brand" href="/"><span class="brand-mark">▶</span> VidTube</a>
+    <main class="auth-shell">
+        <div class="auth-art">
+            <div class="big-play">▶</div><span class="eyebrow">СНОВА В МИРЕ ВИДЕО</span>
+            <h1>С возвращением!</h1>
+            <p>Продолжай смотреть и делиться тем, что вдохновляет.</p>
+        </div>
+        <form class="auth-card" id="loginForm"><span class="eyebrow">РАДЫ ТЕБЯ ВИДЕТЬ</span>
+            <h2>Вход</h2><label>Email<input type="email" name="email" maxlength="255" required
+                    placeholder="you@example.com"></label><label>Пароль<input type="password" name="password"
+                    maxlength="72" required placeholder="Не менее 8 символов"></label><button class="button full"
+                type="submit">Войти</button><a class="google-button" href="/auth/google"><span>G</span> Войти через
+                Google</a>
+            <p class="form-message" id="formMessage"></p>
+            <p class="auth-switch">Нет аккаунта? <a href="/register.html">Зарегистрироваться</a></p>
+        </form>
+    </main>
+
+    <div class="profile-modal-overlay" id="blockedAccountModal" hidden>
+        <section class="profile-modal blocked-account-modal" role="dialog" aria-modal="true"
+            aria-labelledby="blockedAccountTitle" aria-describedby="blockedAccountMessage">
+            <div class="profile-modal-header">
+                <div>
+                    <span class="eyebrow">СТАТУС АККАУНТА</span>
+                    <h2 id="blockedAccountTitle">Доступ к аккаунту закрыт</h2>
+                </div>
+                <button class="profile-modal-close" id="closeBlockedAccountModal" type="button"
+                    aria-label="Закрыть">×</button>
+            </div>
+
+            <div class="blocked-account-content">
+                <div class="blocked-account-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3 21 19H3L12 3Z" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M12 9v4m0 3h.01" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <p id="blockedAccountMessage">
+                    Этот аккаунт удалён за нарушение внутренних правил VidTube.
+                </p>
+                <small>Если вы считаете, что произошла ошибка, обратитесь в поддержку платформы.</small>
+            </div>
+
+            <div class="blocked-account-actions">
+                <button class="profile-button" id="acknowledgeBlockedAccount" type="button">
+                    <span class="profile-button-text">Понятно</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+
+</html>

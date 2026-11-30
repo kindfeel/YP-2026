@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Профиль — VidTube</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">▶</span> VidTube</a>
+        <div class="top-actions">
+            <div class="profile-actions">
+                <a href="/index.html" class="profile-button">
+                    <span class="profile-button-text">На главную</span>
+                </a>
+
+                <button class="profile-button" id="logoutButton" type="button">
+                    <span class="profile-button-text">Выйти</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="page-layout">
+        <aside class="sidebar">
+            <nav>
+                <a href="/index.html" class="side-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m3 10 9-7 9 7" />
+                        <path d="M5 9v12h14V9" />
+                        <path d="M9 21v-7h6v7" />
+                    </svg>
+                    <span>Главная</span>
+                </a>
+
+                <a href="#categories" class="side-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    </svg>
+                    <span>Категории</span>
+                </a>
+
+                <a href="/profile.html" class="side-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <path d="m10 9 5 3-5 3z" />
+                    </svg>
+                    <span>Ваши видео</span>
+                </a>
+
+                <a href="/profile.html" class="side-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21a8 8 0 0 1 16 0" />
+                    </svg>
+                    <span>Профиль</span>
+                </a>
+
+                <!-- Разделитель -->
+                <div class="sidebar-divider"></div>
+
+                <a href="/history.html" class="side-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>История</span>
+                </a>
+
+                <a href="/liked.html" class="side-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 20.3l8.9-7.9a5.5 5.5 0 0 0-.1-7.8Z" />
+                    </svg>
+                    <span>Понравившиеся</span>
+                </a>
+            </nav>
+        </aside>
+        <main class="profile-page">
+            <section class="profile-banner">
+                <div class="avatar avatar-large" id="profileAvatar">V</div>
+
+                <div class="profile-heading">
+                    <span class="eyebrow">МОЙ КАНАЛ</span>
+                    <h1 id="profileName">Профиль</h1>
+                    <p id="profileEmail" class="muted"></p>
+                    <div class="profile-description-preview">
+                        <p id="profileDescription">Описание канала пока не добавлено.</p>
+
+                        <button type="button" class="profile-more-button" id="openProfileInfo">
+                            Развернуть
+                        </button>
+                    </div>
+                    <div class="profile-stats">
+                        <span><b id="videoStat">0</b> видео</span>
+                        <span><b id="subscriberStat">0</b> подписчиков</span>
+                    </div>
+                </div>
+
+                <div class="profile-modal-overlay" id="uploadModal" hidden>
+                    <div class="profile-modal upload-modal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+                        <div class="profile-modal-header">
+                            <div>
+                                <span class="eyebrow">НОВЫЙ КОНТЕНТ</span>
+                                <h2 id="uploadModalTitle">Выложить видео</h2>
+                            </div>
+                            <button class="profile-modal-close" id="closeUploadModal" type="button" aria-label="Закрыть">×</button>
+                        </div>
+
+                        <form id="uploadForm" class="upload-modal-grid">
+                            <label class="thumbnail-drop" id="thumbnailDrop">
+                                <input type="file" name="thumbnail" accept="image/jpeg,image/png,image/webp">
+                                <img id="thumbnailPreview" alt="" hidden>
+                                <span class="thumbnail-placeholder" id="thumbnailPlaceholder">
+                                    <b>＋</b>
+                                    <span>Добавить превью</span>
+                                    <small>JPG, PNG или WEBP · до 10 МБ</small>
+                                </span>
+                            </label>
+
+                            <div class="upload-modal-fields">
+                                <label>
+                                    Название видео
+                                    <input name="title" maxlength="120" required placeholder="Введите название">
+                                </label>
+                                <label>
+                                    Описание
+                                    <textarea name="description" maxlength="2000" placeholder="Расскажите о вашем видео"></textarea>
+                                </label>
+                                <label>
+                                    Категория
+                                    <select name="category_id" id="uploadCategory">
+                                        <option value="">Без категории</option>
+                                    </select>
+                                </label>
+                                <label class="file-input upload-video-input">
+                                    Видеофайл (MP4, WebM, OGG)
+                                    <input type="file" name="video" accept="video/mp4,video/webm,video/ogg" required>
+                                </label>
+                                <small class="muted upload-hint">Максимальный размер видео — 500 МБ.</small>
+                                <div class="modal-actions">
+                                    <button class="secondary-button" id="cancelUploadModal" type="button">Отмена</button>
+                                    <button class="button" type="submit">Опубликовать видео</button>
+                                </div>
+                                <p class="form-message" id="uploadMessage"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <button class="profile-edit-trigger" id="toggleEditPanel" type="button" aria-expanded="false"
+                    aria-controls="profileEditPanel">
+                    <span>Редактировать профиль</span>
+                    <span class="edit-icon">✎</span>
+                </button>
+                <button class="profile-upload-trigger" id="openUploadModal" type="button">
+                    <span class="profile-button-text">＋ Выложить видео</span>
+                </button>
+            </section>
+
+            <div class="profile-modal-overlay" id="profileEditModal" hidden>
+                <div class="profile-modal profile-edit-modal" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle">
+                    <div class="profile-modal-header">
+                        <div>
+                            <span class="eyebrow">УПРАВЛЕНИЕ КАНАЛОМ</span>
+                            <h2 id="profileEditTitle">Редактировать профиль</h2>
+                        </div>
+                        <button class="profile-modal-close" id="closeEditPanel" type="button" aria-label="Закрыть">×</button>
+                    </div>
+
+                    <div class="profile-edit-modal-grid">
+                        <div class="avatar-edit-block">
+                            <div class="avatar avatar-large" id="profileAvatarPreview">V</div>
+                            <label class="avatar-upload-button">
+                                Изменить фото
+                                <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp,image/gif">
+                            </label>
+                            <button class="avatar-remove-button" id="removeAvatarButton" type="button" hidden>
+                                Удалить фото
+                            </button>
+                            <p class="muted avatar-upload-status" id="avatarMessage">JPG, PNG, WEBP или GIF · до 10 МБ</p>
+                        </div>
+
+                        <form id="profileForm" class="stack-form profile-edit-fields">
+                            <label>
+                                Имя пользователя
+                                <input name="username" maxlength="50" required>
+                            </label>
+
+                            <label>
+                                О себе
+                                <textarea name="description" maxlength="500"
+                                    placeholder="Расскажите немного о себе..."></textarea>
+                            </label>
+                            <label>
+                                Ссылки на ваши ресурсы
+                                <textarea name="links" maxlength="5000"
+                                    placeholder="https://youtube.com/...&#10;https://t.me/..."></textarea>
+                                <small class="muted">Каждую ссылку указывайте с новой строки. Максимум 10 ссылок.</small>
+                            </label>
+                            <div class="modal-actions">
+                                <button class="secondary-button" id="cancelEditPanel" type="button">Отмена</button>
+                                <button class="button" type="submit">Сохранить изменения</button>
+                            </div>
+                            <p class="form-message" id="profileMessage"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Основная панель с видео -->
+            <section class="panel my-videos-panel" id="myVideosPanel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ВАШ КОНТЕНТ</span>
+                        <h2 id="videoTP">Мои видео</h2>
+                    </div>
+                </div>
+
+                <div class="my-video-list" id="myVideos"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="profile-modal-overlay" id="profileInfoModal" hidden>
+        <div class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+
+            <div class="profile-modal-header">
+                <div>
+                    <span class="eyebrow">ИНФОРМАЦИЯ О КАНАЛЕ</span>
+                    <h2 id="profileModalTitle">О канале</h2>
+                </div>
+
+                <button class="profile-modal-close" id="closeProfileModal" type="button" aria-label="Закрыть">
+                    ×
+                </button>
+            </div>
+
+            <div class="profile-modal-content">
+
+                <section class="profile-modal-section">
+                    <div class="profile-modal-section-heading">
+                        <span class="profile-modal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M8 10h5M8 14h8M8 17h5M16 3h5v5M21 3l-9 9" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                        <h3>Описание канала</h3>
+                    </div>
+
+                    <p id="modalChannelDescription" class="profile-modal-description">
+                        Описание отсутствует.
+                    </p>
+                </section>
+
+                <section class="profile-modal-section">
+                    <div class="profile-modal-section-heading">
+                        <span class="profile-modal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M10 13.5a4 4 0 0 0 5.66 0l3-3A4 4 0 0 0 13 4.84l-1.72 1.72"
+                                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                                <path d="M14 10.5a4 4 0 0 0-5.66 0l-3 3A4 4 0 0 0 11 19.16l1.72-1.72"
+                                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                        <h3>Ссылки</h3>
+                    </div>
+
+                    <div id="modalChannelLinks" class="profile-modal-links"></div>
+                </section>
+
+                <section class="profile-modal-section">
+                    <div class="profile-modal-section-heading">
+                        <span class="profile-modal-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor"
+                                    stroke-width="1.7" />
+                                <path d="M16 3v4M8 3v4M3 10h18" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" />
+                                <path d="m9 15 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                        <h3>Дата создания</h3>
+                    </div>
+
+                    <p id="modalCreatedAt" class="profile-modal-date">—</p>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+
+</html>

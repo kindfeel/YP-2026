@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Админ-панель — VidTube</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" href="/"><span class="brand-mark">▶</span> VidTube</a>
+        <div class="top-actions">
+            <a class="profile-button admin-home-button" href="/">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m3 9.5 9-7 9 7M5 8.5V20h14V8.5"></path>
+                    <rect x="8" y="10.5" width="8" height="5.5" rx="1.5"></rect>
+                    <path d="m11 12 3 1.25-3 1.25z" fill="currentColor" stroke="none"></path>
+                    <path d="M10 20v-2h4v2"></path>
+                </svg>
+                <span class="profile-button-text">На сайт</span>
+            </a>
+        </div>
+    </header>
+    <main class="admin-page">
+        <div class="section-heading">
+            <div><span class="eyebrow">УПРАВЛЕНИЕ ПЛАТФОРМОЙ</span>
+                <h1>Панель администратора</h1>
+            </div><input id="userSearch" class="admin-search" placeholder="Поиск пользователей...">
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><span>Пользователи</span><b id="statUsers">—</b></div>
+            <div class="stat-card"><span>Видео</span><b id="statVideos">—</b></div>
+            <div class="stat-card"><span>Комментарии</span><b id="statComments">—</b></div>
+        </div>
+        <section class="panel">
+            <h2>Пользователи</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Пользователь</th>
+                            <th>Email</th>
+                            <th>Роль</th>
+                            <th>Видео</th>
+                            <th>Регистрация</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+            <p class="form-message" id="adminMessage"></p>
+        </section>
+
+        <section class="panel admin-content-panel">
+            <div class="admin-content-heading">
+                <div>
+                    <span class="eyebrow">МОДЕРАЦИЯ</span>
+                    <h2>Видео</h2>
+                </div>
+                <input id="videoSearch" class="admin-search" type="search" placeholder="Поиск по видео или автору...">
+            </div>
+            <div class="table-wrap">
+                <table class="admin-content-table">
+                    <thead>
+                        <tr>
+                            <th>Видео</th>
+                            <th>Автор</th>
+                            <th>Дата публикации</th>
+                            <th>Статус</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="videosTable">
+                        <tr><td colspan="5">Загружаем видео...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel admin-content-panel">
+            <div class="admin-content-heading">
+                <div>
+                    <span class="eyebrow">МОДЕРАЦИЯ</span>
+                    <h2>Комментарии</h2>
+                </div>
+                <input id="commentSearch" class="admin-search" type="search"
+                    placeholder="Поиск по тексту, автору или видео...">
+            </div>
+            <div class="table-wrap">
+                <table class="admin-content-table">
+                    <thead>
+                        <tr>
+                            <th>Комментарий</th>
+                            <th>Пользователь</th>
+                            <th>Видео</th>
+                            <th>Дата</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="commentsTable">
+                        <tr><td colspan="5">Загружаем комментарии...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div class="profile-modal-overlay" id="adminUserModal" hidden>
+        <section class="profile-modal admin-user-modal" role="dialog" aria-modal="true"
+            aria-labelledby="adminModalTitle" aria-describedby="adminModalMessage">
+            <div class="profile-modal-header">
+                <div>
+                    <span class="eyebrow">УПРАВЛЕНИЕ АККАУНТОМ</span>
+                    <h2 id="adminModalTitle">Информация о пользователе</h2>
+                </div>
+                <button class="profile-modal-close" id="adminModalClose" type="button"
+                    aria-label="Закрыть окно">×</button>
+            </div>
+
+            <div class="admin-user-details" id="adminUserDetails">
+                <div class="admin-user-profile">
+                    <div class="avatar avatar-large" id="adminUserAvatar" aria-hidden="true">U</div>
+                    <div class="admin-user-heading">
+                        <h3 id="adminUserName">Загрузка...</h3>
+                        <p id="adminUserEmail">—</p>
+                    </div>
+                </div>
+
+                <div class="admin-user-data-grid">
+                    <div class="admin-user-data">
+                        <span>ID пользователя</span>
+                        <b id="adminUserId">—</b>
+                    </div>
+                    <div class="admin-user-data">
+                        <span>Роль</span>
+                        <b id="adminUserRole">—</b>
+                    </div>
+                    <div class="admin-user-data">
+                        <span>Видео</span>
+                        <b id="adminUserVideoCount">—</b>
+                    </div>
+                    <div class="admin-user-data">
+                        <span>Регистрация</span>
+                        <b id="adminUserCreated">—</b>
+                    </div>
+                    <div class="admin-user-data">
+                        <span>Статус аккаунта</span>
+                        <b id="adminUserStatus">—</b>
+                    </div>
+                </div>
+
+                <div class="admin-user-description">
+                    <span>О себе</span>
+                    <p id="adminUserDescription">—</p>
+                </div>
+            </div>
+
+            <div class="admin-delete-confirmation" id="adminDeleteConfirmation" hidden>
+                <div class="admin-delete-icon" aria-hidden="true">!</div>
+                <h3>Удалить аккаунт?</h3>
+                <p class="admin-delete-copy">Будут удалены аккаунт пользователя и связанные с ним данные.</p>
+                <div class="admin-delete-user">
+                    <b id="adminDeleteUserName">Пользователь</b>
+                    <span id="adminDeleteUserEmail">—</span>
+                </div>
+                <p class="admin-delete-warning">Это действие нельзя отменить.</p>
+            </div>
+
+            <p class="form-message admin-modal-message" id="adminModalMessage" role="alert" hidden></p>
+
+            <div class="admin-modal-actions" id="adminDetailsActions">
+                <button class="button admin-modal-close-action" type="button" data-modal-close>Закрыть</button>
+            </div>
+            <div class="admin-modal-actions" id="adminDeleteActions" hidden>
+                <button class="admin-modal-cancel" type="button" data-modal-close>Отмена</button>
+                <button class="admin-modal-confirm" id="confirmUserDelete" type="button">Удалить аккаунт</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="profile-modal-overlay" id="adminContentDeleteModal" hidden>
+        <section class="profile-modal admin-content-delete-modal" role="dialog" aria-modal="true"
+            aria-labelledby="adminContentDeleteTitle" aria-describedby="adminContentDeleteDescription">
+            <div class="profile-modal-header">
+                <div>
+                    <span class="eyebrow">МОДЕРАЦИЯ VIDTUBE</span>
+                    <h2 id="adminContentDeleteTitle">Удалить контент?</h2>
+                </div>
+                <button class="profile-modal-close" id="adminContentDeleteClose" type="button"
+                    aria-label="Закрыть окно">×</button>
+            </div>
+            <div class="admin-delete-confirmation">
+                <div class="admin-delete-icon" aria-hidden="true">!</div>
+                <h3 id="adminContentDeleteName">Подтвердите удаление</h3>
+                <p class="admin-delete-copy" id="adminContentDeleteDescription"></p>
+                <div class="admin-delete-user">
+                    <b id="adminContentDeleteAuthor"></b>
+                    <span id="adminContentDeleteContext"></span>
+                </div>
+                <p class="admin-delete-warning">Это действие нельзя отменить.</p>
+            </div>
+            <p class="form-message admin-modal-message" id="adminContentDeleteMessage" role="alert" hidden></p>
+            <div class="admin-modal-actions">
+                <button class="admin-modal-cancel" id="adminContentDeleteCancel" type="button">Отмена</button>
+                <button class="admin-modal-confirm" id="adminContentDeleteConfirm" type="button">
+                    Удалить
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

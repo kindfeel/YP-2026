@@ -1,0 +1,93 @@
+-- -- Создай базу данных vidtube отдельно, затем выполни этот файл внутри неё.
+-- CREATE TABLE IF NOT EXISTS users (
+--   id SERIAL PRIMARY KEY,
+--   username VARCHAR(50) NOT NULL UNIQUE,
+--   email VARCHAR(255) NOT NULL UNIQUE,
+--   password_hash VARCHAR(255),
+--   avatar_url VARCHAR(500),
+--   description VARCHAR(500),
+--   role VARCHAR(20) NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
+--   google_id VARCHAR(255) UNIQUE,
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+--   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- CREATE TABLE IF NOT EXISTS categories (
+--   id SERIAL PRIMARY KEY,
+--   name VARCHAR(100) NOT NULL UNIQUE,
+--   slug VARCHAR(100) NOT NULL UNIQUE
+-- );
+
+-- CREATE TABLE IF NOT EXISTS videos (
+--   id SERIAL PRIMARY KEY,
+--   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+--   category_id INTEGER REFERENCES categories(id) ON DELETE SET NULL,
+--   title VARCHAR(120) NOT NULL,
+--   description VARCHAR(2000) DEFAULT '',
+--   video_url VARCHAR(500) NOT NULL,
+--   video_480_url VARCHAR(500),
+--   video_720_url VARCHAR(500),
+--   video_1080_url VARCHAR(500),
+--   thumbnail_url VARCHAR(500),
+--   original_filename VARCHAR(255),
+--   mime_type VARCHAR(100),
+--   file_size BIGINT DEFAULT 0,
+--   duration INTEGER DEFAULT 0,
+--   views BIGINT NOT NULL DEFAULT 0,
+--   visibility VARCHAR(20) NOT NULL DEFAULT 'public'
+--     CHECK (visibility IN ('public', 'private', 'unlisted')),
+--   status VARCHAR(20) NOT NULL DEFAULT 'published'
+--     CHECK (status IN ('processing', 'published', 'blocked')),
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+--   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- CREATE TABLE IF NOT EXISTS comments (
+--   id SERIAL PRIMARY KEY,
+--   video_id INTEGER NOT NULL REFERENCES videos(id) ON DELETE CASCADE,
+--   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+--   parent_id INTEGER REFERENCES comments(id) ON DELETE CASCADE,
+--   body VARCHAR(2000) NOT NULL CHECK (char_length(body) BETWEEN 1 AND 2000),
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- CREATE TABLE IF NOT EXISTS video_likes (
+--   id SERIAL PRIMARY KEY,
+--   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+--   video_id INTEGER NOT NULL REFERENCES videos(id) ON DELETE CASCADE,
+--   reaction VARCHAR(10) NOT NULL CHECK (reaction IN ('like', 'dislike')),
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+--   UNIQUE (user_id, video_id)
+-- );
+
+-- CREATE TABLE IF NOT EXISTS subscriptions (
+--   id SERIAL PRIMARY KEY,
+--   subscriber_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+--   channel_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+--   UNIQUE (subscriber_id, channel_id),
+--   CHECK (subscriber_id <> channel_id)
+-- );
+
+-- CREATE TABLE IF NOT EXISTS watch_history (
+--   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+--   video_id INTEGER NOT NULL REFERENCES videos(id) ON DELETE CASCADE,
+--   progress_seconds DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (progress_seconds >= 0),
+--   last_watched_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+--   PRIMARY KEY (user_id, video_id)
+-- );
+--
+-- CREATE INDEX IF NOT EXISTS idx_watch_history_user_watched
+--   ON watch_history(user_id, last_watched_at DESC);
+
+-- CREATE INDEX IF NOT EXISTS idx_videos_public_created ON videos(status, visibility, created_at DESC);
+-- CREATE INDEX IF NOT EXISTS idx_videos_category ON videos(category_id);
+-- CREATE INDEX IF NOT EXISTS idx_videos_user ON videos(user_id);
+-- CREATE INDEX IF NOT EXISTS idx_comments_video ON comments(video_id, created_at DESC);
+-- CREATE INDEX IF NOT EXISTS idx_subscriptions_channel ON subscriptions(channel_id);
+
+-- INSERT INTO categories (name, slug) VALUES
+-- ('Игры', 'games'), ('Музыка', 'music'), ('Фильмы', 'movies'),
+-- ('Технологии', 'technology'), ('Спорт', 'sport'), ('Блоги', 'blogs'),
+-- ('Развлечения', 'entertainment'), ('Наука', 'science')
+-- ON CONFLICT (slug) DO NOTHING;

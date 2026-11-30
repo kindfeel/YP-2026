@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Просмотр видео — VidTube</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">▶</span> VidTube</a>
+    <form class="search" action="/" method="get"><input name="q" placeholder="Поиск видео..."><button>⌕</button>
+    </form>
+    <div class="top-actions">
+      <a href="/profile.html" class="avatar-link" id="headerUser" hidden>◉</a>
+
+      <a class="profile-button login-button" id="authLink" href="/login.html">
+        <span class="profile-button-text">Войти</span>
+      </a>
+    </div>
+  </header>
+  <div class="page-layout">
+    <aside class="sidebar">
+      <nav>
+        <a href="/index.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7" />
+            <path d="M5 9v12h14V9" />
+            <path d="M9 21v-7h6v7" />
+          </svg>
+          <span>Главная</span>
+        </a>
+
+        <a href="#categories" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Категории</span>
+        </a>
+
+        <a href="/profile.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3" />
+            <path d="m10 9 5 3-5 3z" />
+          </svg>
+          <span>Ваши видео</span>
+        </a>
+
+        <a href="/profile.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+          </svg>
+          <span>Профиль</span>
+        </a>
+
+        <!-- Разделитель -->
+        <div class="sidebar-divider"></div>
+
+        <a href="/history.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span>История</span>
+        </a>
+
+        <a href="/liked.html" class="side-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 20.3l8.9-7.9a5.5 5.5 0 0 0-.1-7.8Z" />
+          </svg>
+          <span>Понравившиеся</span>
+        </a>
+      </nav>
+    </aside>
+    <main class="watch-layout">
+      <div class="watch-main">
+        <div class="player-wrap" id="playerWrap" tabindex="0" aria-label="Видеоплеер">
+          <video id="videoPlayer" playsinline preload="metadata"></video>
+          <button class="player-center-play" id="centerPlayButton" type="button" aria-label="Воспроизвести">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z" /></svg>
+          </button>
+          <div class="player-status" id="playerStatus" role="status" hidden></div>
+          <div class="player-controls">
+            <input class="player-seek" id="seekBar" type="range" min="0" max="100" step="0.1" value="0"
+              aria-label="Позиция видео">
+            <div class="player-controls-row">
+              <div class="player-controls-group">
+                <button class="player-control-button" id="playPauseButton" type="button" aria-label="Воспроизвести">
+                  <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z" /></svg>
+                  <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zM15 5h4v14h-4z" /></svg>
+                </button>
+                <button class="player-control-button" id="muteButton" type="button" aria-label="Выключить звук">
+                  <svg class="volume-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4zM16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11" /></svg>
+                  <svg class="muted-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 10v4h4l5 4V6l-5 4H4zM17 9l5 6m0-6-5 6" /></svg>
+                </button>
+                <input class="player-volume" id="volumeSlider" type="range" min="0" max="1" step="0.05" value="1"
+                  aria-label="Громкость">
+                <span class="player-time"><span id="currentTime">0:00</span><i>/</i><span id="durationTime">0:00</span></span>
+              </div>
+              <div class="player-controls-group player-controls-right">
+                <div class="quality-control">
+                  <label for="qualitySelect">Качество</label>
+                  <select id="qualitySelect">
+                    <option value="auto">Авто</option>
+                    <option value="1080">1080p</option>
+                    <option value="720">720p</option>
+                    <option value="480">480p</option>
+                  </select>
+                </div>
+                <button class="player-control-button" id="fullscreenButton" type="button" aria-label="На весь экран">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h1 id="watchTitle">Загрузка видео...</h1>
+        <div class="watch-meta">
+          <div class="author-info">
+            <a class="watch-channel-link" id="authorChannelLink" href="/">
+              <div class="avatar" id="authorAvatar">V</div>
+              <span>
+                <b id="authorName">Автор</b>
+                <small id="subscriberCount"></small>
+              </span>
+            </a>
+            <button class="button button-small profile-button" id="subscribeButton">
+              <span class="profile-button-text">Подписаться</span>
+            </button>
+          </div>
+          <div class="reaction-actions">
+
+            <button class="reaction-button" id="likeButton" type="button" aria-label="Нравится">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V21H4C3.45 21 3 20.55 3 20V11C3 10.45 3.45 10 4 10H7Z" />
+
+                <path
+                  d="M7 10L11 3.8C11.5 3 12.6 2.9 13.2 3.6C13.5 4 13.6 4.5 13.5 5L12.8 9H18.5C19.9 9 20.9 10.3 20.6 11.6L19 19C18.8 20.2 17.8 21 16.6 21H7" />
+              </svg>
+
+              <span id="likeCount">0</span>
+
+            </button>
+
+            <button class="reaction-button" id="dislikeButton" type="button" aria-label="Не нравится">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 14V3H4C3.45 3 3 3.45 3 4V13C3 13.55 3.45 14 4 14H7Z" />
+
+                <path
+                  d="M7 14L11 20.2C11.5 21 12.6 21.1 13.2 20.4C13.5 20 13.6 19.5 13.5 19L12.8 15H18.5C19.9 15 20.9 13.7 20.6 12.4L19 5C18.8 3.8 17.8 3 16.6 3H7" />
+              </svg>
+
+            </button>
+            <div class="share-wrapper">
+              <button class="reaction-button share-button" id="shareButton" type="button" aria-label="Поделиться">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <path d="m8.7 10.7 6.6-4.4" />
+                  <path d="m8.7 13.3 6.6 4.4" />
+                </svg>
+                <span>Поделиться</span>
+              </button>
+
+              <div class="share-copied" id="shareCopied" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+                <span>Скопировано</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="description-section">
+          <h3 class="description-heading">Описание</h3>
+
+          <div class="description-box" id="descriptionBox">
+            <p id="watchDescription">Загрузка описания...</p>
+          </div>
+
+          <button type="button" class="description-toggle" id="descriptionToggle" hidden>
+            Развернуть
+          </button>
+        </section>
+        <section class="comments-section">
+          <div class="section-heading">
+            <h2>Комментарии</h2><span id="commentCount" class="muted"></span>
+          </div>
+          <form id="commentForm" class="comment-form"><textarea name="body" maxlength="2000"
+              placeholder="Оставьте комментарий..." required></textarea><button class="button"
+              type="submit">Отправить</button></form>
+          <p class="form-message" id="commentMessage"></p>
+          <div id="commentsList"></div>
+        </section>
+      </div>
+      <aside class="recommendations">
+        <h3>Рекомендуем</h3>
+        <div id="recommendationsList"></div>
+      </aside>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/watch.js"></script>
+</body>
+
+</html>
