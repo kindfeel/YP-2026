@@ -24,7 +24,7 @@ const GOOGLE_CLIENT_ID = '555908014174-g564gou25g1q5iefa2veaqmb1tma9t0e.apps.goo
 const GOOGLE_CLIENT_SECRET = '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';
 
 const GOOGLE_CALLBACK_URL =
-    'http://localhost:3000/auth/google/callback';
+    '/auth/google/callback';
 
 // Подключаем Google OAuth, только если заданы ключи
 if (GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET) {
