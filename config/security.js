@@ -75,7 +75,8 @@ function securityMiddleware(app) {
                     "'self'",
                     'https://accounts.google.com'
                 ],
-                objectSrc: ["'none'"]
+                objectSrc: ["'none'"],
+                upgradeInsecureRequests: null
             }
         }
     }));
