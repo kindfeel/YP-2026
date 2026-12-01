@@ -5,8 +5,8 @@ const pool = new Pool({
   host: 'localhost',
   port: 5432,
   database: 'VidTube',
-  user: 'postgres',
-  password: '0000',
+  user: 'vidtube_db',
+  password: '1234',
   max: 10
 });
 
