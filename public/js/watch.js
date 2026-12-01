@@ -413,7 +413,33 @@ function initShareButton() {
         window.location.origin
       ).href;
 
-      await navigator.clipboard.writeText(videoUrl);
+      if (navigator.clipboard && window.isSecureContext) {
+    // Современный метод (работает на HTTPS или localhost)
+    await navigator.clipboard.writeText(videoUrl);
+} else {
+    // Запасной метод для HTTP (создаем скрытый input)
+    const textArea = document.createElement("textarea");
+    textArea.value = videoUrl;
+    
+    // Делаем элемент невидимым
+    textArea.style.position = "absolute";
+    textArea.style.left = "-999999px";
+    textArea.style.top = "-999999px";
+    document.body.appendChild(textArea);
+    
+    textArea.focus();
+    textArea.select();
+    
+    try {
+        // Выполняем копирование
+        document.execCommand('copy');
+    } catch (error) {
+        console.error('Ошибка копирования:', error);
+    }
+    
+    // Удаляем временный элемент
+    textArea.remove();
+}
 
       notification.hidden = false;
 
